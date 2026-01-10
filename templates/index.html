@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Refactored Code Output</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Refactored Average Calculator</h1>
+    <p>Clean, Maintainable & Refactored Code</p>
+
+    <form method="POST">
+        <input type="text" name="numbers" placeholder="Enter numbers separated by space">
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <div class="output">
+            <p><strong>Parsed Numbers:</strong> {{ result.parsed_numbers }}</p>
+            <p><strong>Valid Numbers:</strong> {{ result.valid_numbers }}</p>
+
+            <h3>Statistics</h3>
+            <ul>
+                <li>Count: {{ result.stats.count }}</li>
+                <li>Sum: {{ result.stats.sum }}</li>
+                <li>Minimum: {{ result.stats.min }}</li>
+                <li>Maximum: {{ result.stats.max }}</li>
+                <li>Average: {{ result.stats.average }}</li>
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if history %}
+        <div class="history">
+            <h3>Recent Calculations</h3>
+            <ul>
+                {% for item in history %}
+                    <li>{{ item.input }} → Average: {{ item.average }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
